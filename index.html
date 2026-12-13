@@ -4,8 +4,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NexoHN | Navegador Oficial</title>
-<meta name="description" content="NexoHN Browser. Una nueva forma de navegar, desarrollada en Honduras.">
+
+<!-- SEO PARA GOOGLE -->
+
+<title>NexoHN Browser | Navegador web de Honduras</title>
+
+<meta name="description" content="Descubre NexoHN Browser, un navegador web desarrollado en Honduras por Dennis Fuentes. Navegación, privacidad, personalización y herramientas para Windows.">
+
+<meta name="author" content="Dennis Fuentes">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#030b1a">
+
+<link rel="canonical" href="https://nexohn.github.io/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+<!-- REDES SOCIALES -->
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NexoHN Technologies">
+<meta property="og:title" content="NexoHN Browser | Navegador de Honduras">
+<meta property="og:description" content="Una nueva forma de explorar Internet. Diseñado en Honduras, creado para el mundo.">
+<meta property="og:url" content="https://nexohn.github.io/">
+<meta property="og:locale" content="es_HN">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NexoHN Browser">
+<meta name="twitter:description" content="Navegador web desarrollado en Honduras.">
+
+<!-- INFORMACION ESTRUCTURADA PARA GOOGLE -->
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "NexoHN",
+    "alternateName": "NexoHN Browser",
+    "url": "https://nexohn.github.io/",
+    "description": "Navegador web desarrollado en Honduras.",
+    "inLanguage": "es"
+}
+</script>
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "NexoHN Technologies",
+    "url": "https://nexohn.github.io/",
+    "logo": "https://nexohn.github.io/favicon.svg",
+    "founder": {
+        "@type": "Person",
+        "name": "Dennis Fuentes"
+    }
+}
+</script>
 
 <style>
 
@@ -96,7 +148,7 @@ body::before {
     z-index:2;
 }
 
-span.accent {
+.accent {
     color:var(--cyan);
 }
 
@@ -130,12 +182,7 @@ header {
 .brand-logo {
     width:44px;
     height:44px;
-    border:1px solid #78f3ff;
     border-radius:50%;
-    display:grid;
-    place-items:center;
-    font-size:29px;
-    color:var(--cyan);
     box-shadow:0 0 25px rgba(120,243,255,.2);
 }
 
@@ -210,6 +257,11 @@ header {
     margin-top:12px;
 }
 
+a:focus-visible {
+    outline:2px solid var(--cyan);
+    outline-offset:5px;
+}
+
 /* PAGINA PRINCIPAL */
 
 .hero {
@@ -272,7 +324,7 @@ header {
     border-radius:12px;
 }
 
-/* VISTA DEL NAVEGADOR */
+/* VISTA ANIMADA DEL NAVEGADOR */
 
 .hero-card {
     padding:15px;
@@ -335,8 +387,8 @@ header {
 }
 
 .atom {
-    font-size:65px;
-    color:var(--cyan);
+    width:85px;
+    height:85px;
     display:inline-block;
     animation:spin 25s linear infinite;
 }
@@ -464,7 +516,7 @@ section {
 }
 
 .windows-logo {
-    font-size:55px;
+    font-size:65px;
     color:var(--cyan);
     margin-bottom:20px;
 }
@@ -580,6 +632,10 @@ footer {
     .section-title {
         font-size:30px;
     }
+
+    section {
+        scroll-margin-top:180px;
+    }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -599,14 +655,23 @@ footer {
 <div class="orb orb2"></div>
 
 <header>
+
     <div class="container nav">
 
         <div class="brand">
-            <div class="brand-logo">⚛</div>
+
+            <img src="/favicon.svg"
+                 class="brand-logo"
+                 alt="Logotipo de NexoHN"
+                 width="44"
+                 height="44">
+
             <div>Nexo<span class="accent">HN</span></div>
+
         </div>
 
-        <nav class="nav-links">
+        <nav class="nav-links" aria-label="Navegación principal">
+
             <a href="#inicio">Inicio</a>
             <a href="#funciones">Funciones</a>
             <a href="#windows">Windows</a>
@@ -616,11 +681,15 @@ footer {
                href="#windows"
                data-windows-download
                aria-disabled="true">
+
                 Descargar para Windows
+
             </a>
+
         </nav>
 
     </div>
+
 </header>
 
 <main>
@@ -641,10 +710,10 @@ footer {
             </h1>
 
             <p>
-                Descubre una experiencia de navegación moderna,
-                elegante y diferente. NexoHN reúne herramientas
-                de navegación, privacidad y personalización
-                con una identidad tecnológica propia.
+                Descubre NexoHN Browser, un navegador web
+                desarrollado en Honduras. Una experiencia
+                moderna, elegante y diferente, con herramientas
+                de navegación, privacidad y personalización.
             </p>
 
             <div class="hero-actions">
@@ -653,12 +722,16 @@ footer {
                    href="#windows"
                    data-windows-download
                    aria-disabled="true">
+
                     ⬇ Descargar para Windows
+
                 </a>
 
                 <a class="btn btn-secondary"
                    href="#funciones">
+
                     Explorar funciones →
+
                 </a>
 
             </div>
@@ -666,14 +739,18 @@ footer {
             <div class="download-status"
                  data-download-status
                  role="status">
+
                 Comprobando disponibilidad...
+
             </div>
 
             <div class="hero-mini">
+
                 <span>🛡 Seguridad</span>
                 <span>⚡ Rendimiento</span>
                 <span>🔒 Privacidad</span>
                 <span>🎨 Personalización</span>
+
             </div>
 
         </div>
@@ -698,31 +775,45 @@ footer {
 
                 <div class="browser-body">
 
-                    <div class="atom">⚛</div>
+                    <img src="/favicon.svg"
+                         class="atom"
+                         alt=""
+                         width="85"
+                         height="85">
 
                     <div class="browser-title">
+
                         Nexo<span class="accent">HN</span>
+
                     </div>
 
                     <div class="browser-sub">
+
                         Tu conexión con el mundo empieza aquí.
+
                     </div>
 
                     <div class="browser-input">
+
                         ¿Qué quieres explorar hoy?
+
                     </div>
 
                     <div class="quick-grid">
+
                         <div class="quick">🛡 Seguridad</div>
                         <div class="quick">🔒 Incógnito</div>
                         <div class="quick">🕘 Historial</div>
                         <div class="quick">⬇ Descargas</div>
                         <div class="quick">🔎 Search</div>
                         <div class="quick">🤖 IA</div>
+
                     </div>
 
                     <div class="preview-label">
+
                         Vista ilustrativa del navegador
+
                     </div>
 
                 </div>
@@ -740,12 +831,16 @@ footer {
     <div class="container">
 
         <h2 class="section-title">
+
             Funciones de <span class="accent">NexoHN</span>
+
         </h2>
 
         <p class="section-sub">
+
             Una nueva propuesta tecnológica creada en Honduras.
             Algunas funciones avanzadas continúan en desarrollo.
+
         </p>
 
         <div class="features">
@@ -869,12 +964,16 @@ footer {
     <div class="container">
 
         <h2 class="section-title">
+
             Descargar para <span class="accent">Windows</span>
+
         </h2>
 
         <p class="section-sub">
+
             Obtén la versión pública de NexoHN para tu computadora
             cuando esté disponible.
+
         </p>
 
         <div class="download-panel">
@@ -884,29 +983,38 @@ footer {
             <h3>NexoHN Browser para PC</h3>
 
             <p>
-                Diseñado en Honduras. Creado para explorar el mundo.
+                Diseñado en Honduras.
+                Creado para explorar el mundo.
             </p>
 
             <a class="btn btn-primary"
                href="#windows"
                data-windows-download
                aria-disabled="true">
+
                 ⬇ Descargar para Windows
+
             </a>
 
             <div class="download-status"
                  data-download-status
                  role="status">
+
                 Buscando la última versión...
+
             </div>
 
             <p style="font-size:12px;margin-top:20px;">
+
                 Descarga gratuita · Instalador EXE
+
             </p>
 
             <p style="font-size:11px;">
+
                 Verifica la firma digital del instalador
                 antes de ejecutarlo.
+
             </p>
 
         </div>
@@ -920,34 +1028,51 @@ footer {
     <div class="container">
 
         <h2 class="section-title">
+
             El futuro es <span class="accent">NexoHN</span>
+
         </h2>
 
         <p class="section-sub">
-            Un proyecto tecnológico independiente nacido en Honduras,
-            con una visión de innovación y crecimiento continuo.
+
+            NexoHN Technologies es un proyecto tecnológico
+            independiente nacido en Honduras, con una visión
+            de innovación y crecimiento continuo.
+
         </p>
 
         <div class="steps">
 
             <div class="step">
                 <strong>01. Innovación</strong>
-                <p>Una propuesta moderna para la navegación digital.</p>
+                <p>
+                    Una propuesta moderna para
+                    la navegación digital.
+                </p>
             </div>
 
             <div class="step">
                 <strong>02. Identidad</strong>
-                <p>Una marca tecnológica con identidad hondureña.</p>
+                <p>
+                    Una marca tecnológica con
+                    identidad hondureña.
+                </p>
             </div>
 
             <div class="step">
                 <strong>03. Evolución</strong>
-                <p>Desarrollo y mejoras continuas del navegador.</p>
+                <p>
+                    Desarrollo y mejoras continuas
+                    del navegador.
+                </p>
             </div>
 
             <div class="step">
                 <strong>04. Futuro</strong>
-                <p>Una nueva forma de explorar el mundo digital.</p>
+                <p>
+                    Una nueva forma de explorar
+                    el mundo digital.
+                </p>
             </div>
 
         </div>
@@ -960,19 +1085,31 @@ footer {
 
 <footer>
 
+    <img src="/favicon.svg"
+         width="65"
+         height="65"
+         alt="NexoHN"
+         style="margin-bottom:15px;">
+
     <div class="footer-brand">
+
         Nexo<span class="accent">HN</span> Technologies
+
     </div>
 
     <p>Diseñado en Honduras. Creado para el mundo.</p>
 
     <div class="copyright">
+
         © 2026 NexoHN Technologies.
         Todos los derechos reservados.
+
     </div>
 
     <div class="developer">
+
         DESARROLLADO POR DENNIS FUENTES
+
     </div>
 
 </footer>
@@ -995,7 +1132,7 @@ footer {
         document.querySelectorAll("[data-download-status]");
 
     let installerURL = null;
-    let loading = false;
+    let pending = null;
 
     function showStatus(message) {
 
@@ -1037,21 +1174,21 @@ footer {
 
     }
 
-    async function checkDownload() {
-
-        if (loading || installerURL) return;
-
-        loading = true;
+    async function findInstaller() {
 
         showStatus("Comprobando la última versión de NexoHN...");
 
         try {
 
             const response = await fetch(API, {
+
                 headers: {
                     "Accept": "application/vnd.github+json"
                 },
-                credentials: "omit"
+
+                credentials: "omit",
+                signal: AbortSignal.timeout(15000)
+
             });
 
             if (response.status === 404) {
@@ -1060,7 +1197,7 @@ footer {
                     "Descarga aún no disponible. Próximamente."
                 );
 
-                return;
+                return null;
 
             }
 
@@ -1074,9 +1211,11 @@ footer {
 
             if (release.draft || release.prerelease) {
 
-                showStatus("Todavía no existe una versión pública.");
+                showStatus(
+                    "Todavía no existe una versión pública."
+                );
 
-                return;
+                return null;
 
             }
 
@@ -1088,11 +1227,11 @@ footer {
 
                 showStatus(
                     installers.length > 1
-                        ? "Hay varios instaladores. Falta seleccionar uno."
-                        : "El instalador EXE todavía no está disponible."
+                    ? "Hay varios instaladores. Falta seleccionar uno."
+                    : "El instalador EXE todavía no está disponible."
                 );
 
-                return;
+                return null;
 
             }
 
@@ -1106,39 +1245,67 @@ footer {
             buttons.forEach(button => {
 
                 button.href = installerURL;
-
                 button.removeAttribute("aria-disabled");
 
             });
 
             showStatus(
+
                 "Versión " + release.tag_name +
                 " · " + size + " MB · Disponible para descargar"
+
             );
+
+            return installerURL;
 
         } catch (error) {
 
             showStatus(
+
                 "No se pudo comprobar la descarga. Pulsa el botón para reintentar."
+
             );
 
-        } finally {
-
-            loading = false;
+            return null;
 
         }
 
     }
 
+    function checkDownload() {
+
+        if (installerURL) {
+            return Promise.resolve(installerURL);
+        }
+
+        if (!pending) {
+
+            pending = findInstaller().finally(() => {
+                pending = null;
+            });
+
+        }
+
+        return pending;
+
+    }
+
     buttons.forEach(button => {
 
-        button.addEventListener("click", event => {
+        button.addEventListener("click", async event => {
 
             if (!installerURL) {
 
                 event.preventDefault();
 
-                checkDownload();
+                const url = await checkDownload();
+
+                if (url) {
+                    window.location.assign(url);
+                } else {
+                    document.getElementById("windows")
+                        .scrollIntoView();
+                }
 
             }
 
