@@ -1,0 +1,68 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="96"
+     height="96"
+     viewBox="0 0 96 96">
+
+    <defs>
+
+        <radialGradient id="background">
+
+            <stop offset="0%" stop-color="#17465c"/>
+            <stop offset="100%" stop-color="#071321"/>
+
+        </radialGradient>
+
+    </defs>
+
+    <circle cx="48"
+            cy="48"
+            r="46"
+            fill="url(#background)"
+            stroke="#78f3ff"
+            stroke-width="2"/>
+
+    <g fill="none"
+       stroke="#78f3ff"
+       stroke-width="3">
+
+        <ellipse cx="48"
+                 cy="48"
+                 rx="16"
+                 ry="35"/>
+
+        <ellipse cx="48"
+                 cy="48"
+                 rx="16"
+                 ry="35"
+                 transform="rotate(60 48 48)"/>
+
+        <ellipse cx="48"
+                 cy="48"
+                 rx="16"
+                 ry="35"
+                 transform="rotate(120 48 48)"/>
+
+    </g>
+
+    <circle cx="48"
+            cy="48"
+            r="6"
+            fill="#eaf8ff"/>
+
+    <circle cx="48"
+            cy="13"
+            r="4"
+            fill="#eaf8ff"/>
+
+    <circle cx="78"
+            cy="65"
+            r="4"
+            fill="#eaf8ff"/>
+
+    <circle cx="18"
+            cy="65"
+            r="4"
+            fill="#eaf8ff"/>
+
+</svg>
