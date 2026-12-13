@@ -1,0 +1,1156 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexoHN | Navegador Oficial</title>
+<meta name="description" content="NexoHN Browser. Una nueva forma de navegar, desarrollada en Honduras.">
+
+<style>
+
+:root {
+    --bg:#030b1a;
+    --cyan:#78f3ff;
+    --text:#eaf8ff;
+    --muted:#9ec7d9;
+    --border:rgba(255,255,255,.12);
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html {
+    scroll-behavior:smooth;
+}
+
+body {
+    font-family:Arial,Helvetica,sans-serif;
+    color:var(--text);
+    background:linear-gradient(135deg,#030b1a,#07172d,#0d2442);
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* FONDO FUTURISTA ANIMADO */
+
+body::before {
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+    linear-gradient(rgba(120,243,255,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(120,243,255,.04) 1px,transparent 1px);
+    background-size:40px 40px;
+    animation:gridMove 15s linear infinite;
+    pointer-events:none;
+    z-index:0;
+}
+
+.orb {
+    position:fixed;
+    width:700px;
+    height:700px;
+    border-radius:50%;
+    filter:blur(90px);
+    pointer-events:none;
+    z-index:0;
+}
+
+.orb1 {
+    top:-250px;
+    left:-180px;
+    background:rgba(0,225,255,.15);
+    animation:float1 9s ease-in-out infinite alternate;
+}
+
+.orb2 {
+    bottom:-250px;
+    right:-200px;
+    background:rgba(59,130,246,.22);
+    animation:float2 12s ease-in-out infinite alternate;
+}
+
+@keyframes gridMove {
+    from {transform:translate(0,0);}
+    to {transform:translate(40px,40px);}
+}
+
+@keyframes float1 {
+    from {transform:translate(0,0) scale(1);}
+    to {transform:translate(120px,90px) scale(1.2);}
+}
+
+@keyframes float2 {
+    from {transform:translate(0,0);}
+    to {transform:translate(-110px,-100px);}
+}
+
+.container {
+    width:min(1180px,92%);
+    margin:auto;
+    position:relative;
+    z-index:2;
+}
+
+span.accent {
+    color:var(--cyan);
+}
+
+/* BARRA SUPERIOR */
+
+header {
+    position:sticky;
+    top:0;
+    z-index:50;
+    backdrop-filter:blur(18px);
+    background:rgba(4,13,28,.75);
+    border-bottom:1px solid var(--border);
+}
+
+.nav {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding:16px 0;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:25px;
+    font-weight:bold;
+}
+
+.brand-logo {
+    width:44px;
+    height:44px;
+    border:1px solid #78f3ff;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    font-size:29px;
+    color:var(--cyan);
+    box-shadow:0 0 25px rgba(120,243,255,.2);
+}
+
+.nav-links {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:15px;
+}
+
+.nav-links a {
+    color:var(--text);
+    text-decoration:none;
+    padding:10px 14px;
+    border-radius:12px;
+    transition:.3s;
+}
+
+.nav-links a:hover {
+    background:rgba(255,255,255,.08);
+    color:var(--cyan);
+}
+
+/* BOTONES */
+
+.btn {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    text-decoration:none;
+    padding:17px 25px;
+    border-radius:15px;
+    font-weight:bold;
+    border:1px solid transparent;
+    cursor:pointer;
+    font-size:15px;
+    transition:.3s;
+}
+
+.btn-primary,
+.nav-download {
+    background:linear-gradient(135deg,#78f3ff,#c2fcff);
+    color:#061321 !important;
+    box-shadow:0 0 30px rgba(120,243,255,.23);
+}
+
+.btn-primary:hover,
+.nav-download:hover {
+    transform:translateY(-3px);
+    box-shadow:0 0 45px rgba(120,243,255,.4);
+}
+
+.btn-secondary {
+    color:var(--text);
+    background:rgba(255,255,255,.06);
+    border-color:var(--border);
+}
+
+.btn-secondary:hover {
+    background:rgba(255,255,255,.12);
+}
+
+[data-windows-download][aria-disabled="true"] {
+    opacity:.65;
+}
+
+.download-status {
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.6;
+    margin-top:12px;
+}
+
+/* PAGINA PRINCIPAL */
+
+.hero {
+    min-height:88vh;
+    display:grid;
+    align-items:center;
+    padding:80px 0;
+}
+
+.hero-box {
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:40px;
+    align-items:center;
+}
+
+.badge {
+    display:inline-block;
+    padding:10px 16px;
+    border:1px solid var(--border);
+    border-radius:30px;
+    background:rgba(255,255,255,.05);
+    color:var(--cyan);
+    font-size:13px;
+    margin-bottom:24px;
+}
+
+.hero h1 {
+    font-size:clamp(45px,6vw,86px);
+    line-height:1.04;
+    letter-spacing:-2px;
+    margin-bottom:22px;
+}
+
+.hero p {
+    color:var(--muted);
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+.hero-actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+}
+
+.hero-mini {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:25px;
+}
+
+.hero-mini span {
+    font-size:12px;
+    color:#cde8f8;
+    background:rgba(255,255,255,.05);
+    padding:10px 12px;
+    border:1px solid var(--border);
+    border-radius:12px;
+}
+
+/* VISTA DEL NAVEGADOR */
+
+.hero-card {
+    padding:15px;
+    border-radius:25px;
+    border:1px solid rgba(120,243,255,.2);
+    background:rgba(255,255,255,.05);
+    box-shadow:0 25px 70px rgba(0,0,0,.5);
+    backdrop-filter:blur(18px);
+    animation:browserFloat 5s ease-in-out infinite;
+}
+
+@keyframes browserFloat {
+    0%,100% {transform:translateY(0);}
+    50% {transform:translateY(-10px);}
+}
+
+.fake-browser {
+    border-radius:18px;
+    overflow:hidden;
+    background:#07131f;
+    border:1px solid var(--border);
+}
+
+.browser-top {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:15px;
+    background:#102135;
+}
+
+.dots {
+    display:flex;
+    gap:6px;
+}
+
+.dots i {
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:#58728a;
+}
+
+.searchbar {
+    flex:1;
+    padding:12px;
+    background:#172a40;
+    border-radius:10px;
+    color:#a2bacc;
+    font-size:12px;
+}
+
+.browser-body {
+    text-align:center;
+    padding:25px 18px;
+    min-height:360px;
+    background:
+    radial-gradient(circle at top,rgba(120,243,255,.13),transparent 65%),
+    #07131f;
+}
+
+.atom {
+    font-size:65px;
+    color:var(--cyan);
+    display:inline-block;
+    animation:spin 25s linear infinite;
+}
+
+@keyframes spin {
+    to {transform:rotate(360deg);}
+}
+
+.browser-title {
+    font-size:40px;
+    font-weight:bold;
+    margin:15px 0;
+}
+
+.browser-sub {
+    color:var(--muted);
+    font-size:12px;
+    margin-bottom:20px;
+}
+
+.browser-input {
+    padding:15px;
+    background:#17283b;
+    border:1px solid var(--border);
+    border-radius:13px;
+    color:var(--muted);
+    font-size:12px;
+}
+
+.quick-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-top:20px;
+}
+
+.quick {
+    background:rgba(255,255,255,.05);
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:15px 5px;
+    font-size:12px;
+}
+
+.preview-label {
+    color:var(--muted);
+    font-size:10px;
+    margin-top:15px;
+}
+
+/* FUNCIONES */
+
+section {
+    padding:65px 0;
+    scroll-margin-top:110px;
+}
+
+.section-title {
+    text-align:center;
+    font-size:38px;
+    margin-bottom:14px;
+}
+
+.section-sub {
+    text-align:center;
+    color:var(--muted);
+    line-height:1.8;
+    max-width:800px;
+    margin:0 auto 35px;
+}
+
+.features {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.card {
+    padding:27px;
+    border-radius:23px;
+    border:1px solid var(--border);
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(15px);
+    transition:.3s;
+}
+
+.card:hover {
+    transform:translateY(-7px);
+    border-color:rgba(120,243,255,.5);
+    box-shadow:0 0 30px rgba(120,243,255,.08);
+}
+
+.icon {
+    width:55px;
+    height:55px;
+    display:grid;
+    place-items:center;
+    border-radius:16px;
+    background:rgba(120,243,255,.1);
+    border:1px solid rgba(120,243,255,.2);
+    color:var(--cyan);
+    font-size:26px;
+    margin-bottom:18px;
+}
+
+.card h3 {
+    margin-bottom:12px;
+}
+
+.card p {
+    font-size:14px;
+    line-height:1.8;
+    color:var(--muted);
+}
+
+/* DESCARGA WINDOWS */
+
+.download-panel {
+    text-align:center;
+    padding:50px 25px;
+    background:linear-gradient(135deg,rgba(120,243,255,.09),rgba(59,130,246,.09));
+    border:1px solid rgba(120,243,255,.25);
+    border-radius:28px;
+    box-shadow:0 20px 60px rgba(0,0,0,.25);
+}
+
+.windows-logo {
+    font-size:55px;
+    color:var(--cyan);
+    margin-bottom:20px;
+}
+
+.download-panel h3 {
+    font-size:28px;
+    margin-bottom:15px;
+}
+
+.download-panel p {
+    color:var(--muted);
+    line-height:1.8;
+    margin-bottom:20px;
+}
+
+/* ACERCA DE NEXOHN */
+
+.steps {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.step {
+    padding:24px;
+    border:1px solid var(--border);
+    border-radius:20px;
+    background:rgba(255,255,255,.04);
+}
+
+.step strong {
+    display:block;
+    color:var(--cyan);
+    margin-bottom:12px;
+}
+
+.step p {
+    color:var(--muted);
+    line-height:1.7;
+    font-size:14px;
+}
+
+/* PIE DE PAGINA */
+
+footer {
+    position:relative;
+    z-index:2;
+    margin-top:40px;
+    padding:50px 20px;
+    text-align:center;
+    border-top:1px solid var(--border);
+    color:var(--muted);
+}
+
+.footer-brand {
+    font-size:28px;
+    font-weight:bold;
+    color:var(--text);
+    margin-bottom:15px;
+}
+
+.copyright {
+    font-size:12px;
+    margin-top:20px;
+}
+
+.developer {
+    font-size:10px;
+    color:#71899e;
+    letter-spacing:3px;
+    margin-top:25px;
+}
+
+/* ADAPTACION A CELULARES */
+
+@media(max-width:1024px) {
+    .hero-box {
+        grid-template-columns:1fr;
+    }
+
+    .features,.steps {
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:680px) {
+    .nav {
+        flex-direction:column;
+    }
+
+    .nav-links {
+        justify-content:center;
+        gap:5px;
+        font-size:12px;
+    }
+
+    .hero h1 {
+        font-size:44px;
+    }
+
+    .hero {
+        padding:45px 0;
+    }
+
+    .features,.steps {
+        grid-template-columns:1fr;
+    }
+
+    .hero-actions {
+        flex-direction:column;
+    }
+
+    .section-title {
+        font-size:30px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation:none !important;
+        transition:none !important;
+        scroll-behavior:auto !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<header>
+    <div class="container nav">
+
+        <div class="brand">
+            <div class="brand-logo">⚛</div>
+            <div>Nexo<span class="accent">HN</span></div>
+        </div>
+
+        <nav class="nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#funciones">Funciones</a>
+            <a href="#windows">Windows</a>
+            <a href="#acerca">Acerca</a>
+
+            <a class="nav-download"
+               href="#windows"
+               data-windows-download
+               aria-disabled="true">
+                Descargar para Windows
+            </a>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+
+    <div class="container hero-box">
+
+        <div>
+
+            <div class="badge">
+                ⚛ DISEÑADO EN HONDURAS
+            </div>
+
+            <h1>
+                Nexo<span class="accent">HN</span><br>
+                La nueva forma de explorar.
+            </h1>
+
+            <p>
+                Descubre una experiencia de navegación moderna,
+                elegante y diferente. NexoHN reúne herramientas
+                de navegación, privacidad y personalización
+                con una identidad tecnológica propia.
+            </p>
+
+            <div class="hero-actions">
+
+                <a class="btn btn-primary"
+                   href="#windows"
+                   data-windows-download
+                   aria-disabled="true">
+                    ⬇ Descargar para Windows
+                </a>
+
+                <a class="btn btn-secondary"
+                   href="#funciones">
+                    Explorar funciones →
+                </a>
+
+            </div>
+
+            <div class="download-status"
+                 data-download-status
+                 role="status">
+                Comprobando disponibilidad...
+            </div>
+
+            <div class="hero-mini">
+                <span>🛡 Seguridad</span>
+                <span>⚡ Rendimiento</span>
+                <span>🔒 Privacidad</span>
+                <span>🎨 Personalización</span>
+            </div>
+
+        </div>
+
+        <div class="hero-card">
+
+            <div class="fake-browser">
+
+                <div class="browser-top">
+
+                    <div class="dots">
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                    </div>
+
+                    <div class="searchbar">
+                        Buscar o escribir dirección
+                    </div>
+
+                </div>
+
+                <div class="browser-body">
+
+                    <div class="atom">⚛</div>
+
+                    <div class="browser-title">
+                        Nexo<span class="accent">HN</span>
+                    </div>
+
+                    <div class="browser-sub">
+                        Tu conexión con el mundo empieza aquí.
+                    </div>
+
+                    <div class="browser-input">
+                        ¿Qué quieres explorar hoy?
+                    </div>
+
+                    <div class="quick-grid">
+                        <div class="quick">🛡 Seguridad</div>
+                        <div class="quick">🔒 Incógnito</div>
+                        <div class="quick">🕘 Historial</div>
+                        <div class="quick">⬇ Descargas</div>
+                        <div class="quick">🔎 Search</div>
+                        <div class="quick">🤖 IA</div>
+                    </div>
+
+                    <div class="preview-label">
+                        Vista ilustrativa del navegador
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="funciones">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Funciones de <span class="accent">NexoHN</span>
+        </h2>
+
+        <p class="section-sub">
+            Una nueva propuesta tecnológica creada en Honduras.
+            Algunas funciones avanzadas continúan en desarrollo.
+        </p>
+
+        <div class="features">
+
+            <div class="card">
+                <div class="icon">🛡</div>
+                <h3>Centro de seguridad</h3>
+                <p>
+                    Herramientas de protección y control
+                    de la navegación por Internet.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🔒</div>
+                <h3>Modo incógnito</h3>
+                <p>
+                    Navegación privada diseñada para
+                    reducir los rastros locales.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🕘</div>
+                <h3>Historial</h3>
+                <p>
+                    Consulta y administra las páginas
+                    que has visitado.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">⬇</div>
+                <h3>Descargas</h3>
+                <p>
+                    Un espacio para administrar
+                    tus archivos descargados.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🎨</div>
+                <h3>Personalización</h3>
+                <p>
+                    Adapta la apariencia del navegador
+                    a tu propio estilo.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🔎</div>
+                <h3>NexoHN Search</h3>
+                <p>
+                    Encuentra información mediante recursos
+                    locales y proveedores de búsqueda externos.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🤖</div>
+                <h3>Inteligencia artificial</h3>
+                <p>
+                    Integración de herramientas inteligentes
+                    actualmente en desarrollo.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🌐</div>
+                <h3>VPN</h3>
+                <p>
+                    Proyecto de integración con servicios VPN.
+                    Requiere un proveedor compatible.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">⚡</div>
+                <h3>Rendimiento</h3>
+                <p>
+                    Herramientas para administrar los recursos
+                    utilizados durante la navegación.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🧩</div>
+                <h3>Extensiones</h3>
+                <p>
+                    Compatibilidad limitada con extensiones
+                    admitidas por el motor del navegador.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">⭐</div>
+                <h3>Favoritos</h3>
+                <p>
+                    Guarda tus sitios web preferidos
+                    para acceder rápidamente.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🔄</div>
+                <h3>Actualizaciones</h3>
+                <p>
+                    Sistema de distribución de nuevas versiones
+                    sujeto a disponibilidad y compatibilidad.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="windows">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Descargar para <span class="accent">Windows</span>
+        </h2>
+
+        <p class="section-sub">
+            Obtén la versión pública de NexoHN para tu computadora
+            cuando esté disponible.
+        </p>
+
+        <div class="download-panel">
+
+            <div class="windows-logo">⊞</div>
+
+            <h3>NexoHN Browser para PC</h3>
+
+            <p>
+                Diseñado en Honduras. Creado para explorar el mundo.
+            </p>
+
+            <a class="btn btn-primary"
+               href="#windows"
+               data-windows-download
+               aria-disabled="true">
+                ⬇ Descargar para Windows
+            </a>
+
+            <div class="download-status"
+                 data-download-status
+                 role="status">
+                Buscando la última versión...
+            </div>
+
+            <p style="font-size:12px;margin-top:20px;">
+                Descarga gratuita · Instalador EXE
+            </p>
+
+            <p style="font-size:11px;">
+                Verifica la firma digital del instalador
+                antes de ejecutarlo.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="acerca">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            El futuro es <span class="accent">NexoHN</span>
+        </h2>
+
+        <p class="section-sub">
+            Un proyecto tecnológico independiente nacido en Honduras,
+            con una visión de innovación y crecimiento continuo.
+        </p>
+
+        <div class="steps">
+
+            <div class="step">
+                <strong>01. Innovación</strong>
+                <p>Una propuesta moderna para la navegación digital.</p>
+            </div>
+
+            <div class="step">
+                <strong>02. Identidad</strong>
+                <p>Una marca tecnológica con identidad hondureña.</p>
+            </div>
+
+            <div class="step">
+                <strong>03. Evolución</strong>
+                <p>Desarrollo y mejoras continuas del navegador.</p>
+            </div>
+
+            <div class="step">
+                <strong>04. Futuro</strong>
+                <p>Una nueva forma de explorar el mundo digital.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+
+    <div class="footer-brand">
+        Nexo<span class="accent">HN</span> Technologies
+    </div>
+
+    <p>Diseñado en Honduras. Creado para el mundo.</p>
+
+    <div class="copyright">
+        © 2026 NexoHN Technologies.
+        Todos los derechos reservados.
+    </div>
+
+    <div class="developer">
+        DESARROLLADO POR DENNIS FUENTES
+    </div>
+
+</footer>
+
+<!-- SISTEMA AUTOMATICO DE DESCARGAS -->
+
+<script>
+
+(() => {
+
+    "use strict";
+
+    const API =
+        "https://api.github.com/repos/NexoHN/NexoHN-Updates/releases/latest";
+
+    const buttons =
+        document.querySelectorAll("[data-windows-download]");
+
+    const statuses =
+        document.querySelectorAll("[data-download-status]");
+
+    let installerURL = null;
+    let loading = false;
+
+    function showStatus(message) {
+
+        statuses.forEach(element => {
+            element.textContent = message;
+        });
+
+    }
+
+    function validInstaller(asset) {
+
+        if (
+            !asset ||
+            typeof asset.name !== "string" ||
+            !/nexohn/i.test(asset.name) ||
+            !/setup|install/i.test(asset.name) ||
+            !/\.exe$/i.test(asset.name) ||
+            asset.state !== "uploaded"
+        ) {
+            return false;
+        }
+
+        try {
+
+            const url = new URL(asset.browser_download_url);
+
+            return (
+                url.origin === "https://github.com" &&
+                url.pathname.toLowerCase().startsWith(
+                    "/nexohn/nexohn-updates/releases/download/"
+                )
+            );
+
+        } catch {
+
+            return false;
+
+        }
+
+    }
+
+    async function checkDownload() {
+
+        if (loading || installerURL) return;
+
+        loading = true;
+
+        showStatus("Comprobando la última versión de NexoHN...");
+
+        try {
+
+            const response = await fetch(API, {
+                headers: {
+                    "Accept": "application/vnd.github+json"
+                },
+                credentials: "omit"
+            });
+
+            if (response.status === 404) {
+
+                showStatus(
+                    "Descarga aún no disponible. Próximamente."
+                );
+
+                return;
+
+            }
+
+            if (!response.ok) {
+
+                throw new Error("Error consultando GitHub");
+
+            }
+
+            const release = await response.json();
+
+            if (release.draft || release.prerelease) {
+
+                showStatus("Todavía no existe una versión pública.");
+
+                return;
+
+            }
+
+            const installers = Array.isArray(release.assets)
+                ? release.assets.filter(validInstaller)
+                : [];
+
+            if (installers.length !== 1) {
+
+                showStatus(
+                    installers.length > 1
+                        ? "Hay varios instaladores. Falta seleccionar uno."
+                        : "El instalador EXE todavía no está disponible."
+                );
+
+                return;
+
+            }
+
+            const installer = installers[0];
+
+            installerURL = installer.browser_download_url;
+
+            const size =
+                (installer.size / 1048576).toFixed(1);
+
+            buttons.forEach(button => {
+
+                button.href = installerURL;
+
+                button.removeAttribute("aria-disabled");
+
+            });
+
+            showStatus(
+                "Versión " + release.tag_name +
+                " · " + size + " MB · Disponible para descargar"
+            );
+
+        } catch (error) {
+
+            showStatus(
+                "No se pudo comprobar la descarga. Pulsa el botón para reintentar."
+            );
+
+        } finally {
+
+            loading = false;
+
+        }
+
+    }
+
+    buttons.forEach(button => {
+
+        button.addEventListener("click", event => {
+
+            if (!installerURL) {
+
+                event.preventDefault();
+
+                checkDownload();
+
+            }
+
+        });
+
+    });
+
+    checkDownload();
+
+})();
+
+</script>
+
+</body>
+</html>
